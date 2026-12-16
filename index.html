@@ -1,0 +1,388 @@
+```html
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Bijoy </title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    font-family:"Segoe UI", sans-serif;
+    background:linear-gradient(135deg,#ffd6e7,#fff1c7,#d9e8ff);
+}
+
+.scene{
+    width:100%;
+    height:100vh;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Background circles */
+.circle{
+    position:absolute;
+    border-radius:50%;
+    opacity:.35;
+    animation:float 6s ease-in-out infinite;
+}
+
+.circle1{
+    width:300px;
+    height:300px;
+    background:#ff9fc4;
+    left:-100px;
+    top:100px;
+}
+
+.circle2{
+    width:350px;
+    height:350px;
+    background:#ffe082;
+    right:-120px;
+    bottom:50px;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-30px);}
+}
+
+/* Balloons */
+.balloon{
+    position:absolute;
+    width:75px;
+    height:95px;
+    border-radius:50% 50% 45% 45%;
+    animation:balloonFloat 4s ease-in-out infinite;
+}
+
+.balloon::after{
+    content:"";
+    position:absolute;
+    width:2px;
+    height:150px;
+    background:#777;
+    top:90px;
+    left:50%;
+}
+
+.balloon::before{
+    content:"";
+    position:absolute;
+    bottom:-10px;
+    left:32px;
+    border-left:6px solid transparent;
+    border-right:6px solid transparent;
+    border-top:12px solid currentColor;
+}
+
+.b1{
+    background:#ff5d8f;
+    color:#ff5d8f;
+    left:8%;
+    top:15%;
+}
+
+.b2{
+    background:#ffbd59;
+    color:#ffbd59;
+    left:25%;
+    top:8%;
+    animation-delay:1s;
+}
+
+.b3{
+    background:#62b6ff;
+    color:#62b6ff;
+    right:25%;
+    top:10%;
+    animation-delay:2s;
+}
+
+.b4{
+    background:#b783ff;
+    color:#b783ff;
+    right:8%;
+    top:18%;
+    animation-delay:.5s;
+}
+
+@keyframes balloonFloat{
+    0%,100%{transform:translateY(0) rotate(-3deg);}
+    50%{transform:translateY(-25px) rotate(3deg);}
+}
+
+/* Main Card */
+.card{
+    position:relative;
+    z-index:5;
+    width:min(90%,700px);
+    padding:45px 25px;
+    text-align:center;
+    border-radius:35px;
+    background:rgba(255,255,255,.72);
+    backdrop-filter:blur(12px);
+    box-shadow:0 20px 60px rgba(120,60,100,.2);
+    animation:cardIn 1.5s ease;
+}
+
+@keyframes cardIn{
+    from{
+        opacity:0;
+        transform:scale(.7);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+h1{
+    font-size:clamp(38px,7vw,75px);
+    color:#d92f70;
+    animation:titleGlow 2s infinite alternate;
+}
+
+@keyframes titleGlow{
+    from{text-shadow:0 0 5px #ff9fbd;}
+    to{text-shadow:0 0 25px #ff76a5;}
+}
+
+.message{
+    margin-top:15px;
+    font-size:clamp(25px,4vw,45px);
+    color:#713d76;
+    font-weight:bold;
+}
+
+.sub{
+    margin-top:15px;
+    font-size:20px;
+    color:#76556e;
+}
+
+/* Cake */
+.cake{
+    width:220px;
+    height:115px;
+    background:#ff91b8;
+    margin:70px auto 20px;
+    border-radius:15px 15px 25px 25px;
+    position:relative;
+    box-shadow:0 10px 0 #df628f;
+}
+
+.cake::before{
+    content:"";
+    position:absolute;
+    width:240px;
+    height:35px;
+    border-radius:50%;
+    background:#ffd6e5;
+    top:-15px;
+    left:-10px;
+}
+
+.candle{
+    position:absolute;
+    width:14px;
+    height:55px;
+    background:#ffd45c;
+    top:-65px;
+    border-radius:5px;
+}
+
+.c1{left:45px;}
+.c2{left:103px;}
+.c3{right:45px;}
+
+.flame{
+    position:absolute;
+    width:18px;
+    height:25px;
+    background:#ff9b32;
+    border-radius:50% 50% 50% 50%;
+    top:-25px;
+    left:-2px;
+    animation:flame 0.5s infinite alternate;
+}
+
+@keyframes flame{
+    from{transform:scale(.8) rotate(-5deg);}
+    to{transform:scale(1.15) rotate(5deg);}
+}
+
+/* Confetti */
+.confetti{
+    position:absolute;
+    width:10px;
+    height:20px;
+    top:-30px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-50px) rotate(0);
+    }
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+
+.footer{
+    margin-top:20px;
+    font-size:20px;
+    color:#d94c7d;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+
+    <!-- Balloons -->
+    <div class="balloon b1"></div>
+    <div class="balloon b2"></div>
+    <div class="balloon b3"></div>
+    <div class="balloon b4"></div>
+
+    <!-- Main Birthday Card -->
+    <div class="card">
+
+        <h1>🎉 HAPPY BIRTHDAY Bijoy 🎉</h1>
+
+        <div class="message">
+            শুভ জন্মদিন, বিজয় ! 💖
+        </div>
+
+        <div class="sub">
+            তোমার প্রতিটি দিন হোক আনন্দ,
+            ভালোবাসা ও হাসিতে ভরা।
+        </div>
+
+        <!-- Cake -->
+        <div class="cake">
+
+            <div class="candle c1">
+                <div class="flame"></div>
+            </div>
+
+            <div class="candle c2">
+                <div class="flame"></div>
+            </div>
+
+            <div class="candle c3">
+                <div class="flame"></div>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            ❤️ With Lots of Love ❤️
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* Create Confetti */
+
+const colors = [
+    "#ff5d8f",
+    "#ffbd59",
+    "#62b6ff",
+    "#b783ff",
+    "#5ed49b",
+    "#ff7f50"
+];
+
+for(let i=0;i<80;i++){
+
+    const confetti = document.createElement("div");
+
+    confetti.classList.add("confetti");
+
+    confetti.style.left =
+        Math.random()*100 + "%";
+
+    confetti.style.background =
+        colors[Math.floor(Math.random()*colors.length)];
+
+    confetti.style.animationDuration =
+        (3 + Math.random()*5) + "s";
+
+    confetti.style.animationDelay =
+        Math.random()*5 + "s";
+
+    confetti.style.transform =
+        `rotate(${Math.random()*360}deg)`;
+
+    document.querySelector(".scene")
+        .appendChild(confetti);
+}
+
+
+/* Simple Birthday Sound */
+
+let started = false;
+
+document.body.addEventListener("click", function(){
+
+    if(started) return;
+
+    started = true;
+
+    const audio =
+        new AudioContext();
+
+    const oscillator =
+        audio.createOscillator();
+
+    const gain =
+        audio.createGain();
+
+    oscillator.frequency.value = 523;
+
+    oscillator.connect(gain);
+
+    gain.connect(audio.destination);
+
+    gain.gain.setValueAtTime(
+        0.08,
+        audio.currentTime
+    );
+
+    oscillator.start();
+
+    oscillator.stop(
+        audio.currentTime + 0.5
+    );
+
+});
+
+</script>
+
+</body>
+</html>
+```
